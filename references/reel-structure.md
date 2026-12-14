@@ -42,6 +42,7 @@ How each beat of a 20–60 s vertical reel should be directed so viewers don't s
 - Split screens stay right for a genuine A vs B.
 
 **CTA (last 3–4 s)**
+- **repo-reel: the CTA is the kit default only** (the user's rule, 2026-12-10). Direct only its transition in; add no bookend objects, logo landings, glints or other effects to the CTA frame. The bullets below apply to pipelines that build their own CTA.
 - Bookend the hook: elements from the opening return and converge (forming the keyword, orbiting a comment box).
 - Comment-box replica, cursor click, keyword typed letter by letter on its spoken frame, send pulse.
 - Hero object lands last.
@@ -89,6 +90,29 @@ Rules:
 ## Reading time
 
 Every piece of on-screen text stays **fully settled and readable for at least words ÷ 3 + 0.5 s** (a 6-word hook text = 2.5 s, a 2-word tag = 1.2 s, the CTA keyword ≥ 1.0 s). If a beat is shorter than that, cut words from the graphic, never the hold. Captions are exempt (they follow the voice).
+
+## Energy curve
+
+A reel is shaped like music: peaks need valleys. Rate every hit in the brief from E1 to E5 and draw the line before directing the shots.
+
+| Level | What it looks like |
+|---|---|
+| **E1** rest | a hold: only the breathing of the subject; text being read |
+| **E2** explain | one element moves (a cursor travels, a label rises, a window opens) |
+| **E3** hit | a word hit: a pop or a landing with a camera settle; the house rhythm |
+| **E4** big hit | a hero landing with the full chain, a scale jump, a signature join, a big word slam |
+| **E5** climax | the single biggest moment of the reel: the metaphor's payoff or the Extras spectacle |
+
+Rules for the line:
+- **Hook peak:** an E4 (or the E5, if the hook *is* the payoff) inside the first 2.5 s.
+- **Valley before every peak:** at least 0.3 s of E1–E2 right before each E4/E5. This is the hold before a reveal.
+- **One E5,** placed at 55–80% of the reel (the metaphor payoff or the Extras shot), never in the CTA.
+- **No dead stretch:** never more than ~4 s without an E3 or higher (the CTA's final breathe is exempt).
+- **No wall:** at most 3 hits in any 1 s window, except one declared escalation run (a list or swarm) per section; at most 2 primary motions on screen at once, everything else secondary.
+- **Peaks are spaced:** E4+ at least ~3 s apart; never three E4 in a row without an E2 between.
+- **The CTA lands soft:** E3 for the keyword, then E1 for the last second.
+
+Put the line in section 0 as one row per second (`0s ▆▇▃▂▅▃ … 30s`, using ▁▂▃▅▇ for E1–E5 of the strongest hit in that second) and mark the E5. `scripts/hits.mjs` draws the same line from the hit list and flags dead stretches, walls and missing valleys.
 
 ## Retention rules
 
