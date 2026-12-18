@@ -21,6 +21,10 @@
 //   warn   energy: not exactly one E5, E5 outside 55–80% of the reel, no E4+ in the first 2.5 s, more than 4 s without
 //          an E3+, more than 3 hits in 1 s outside a declared run, no 0.3 s valley before an E4+, the same accent on two
 //          rows in a row
+// --fix       rewrites direction.md in place: a cue error whose nearest spoken occurrence is within 0.5 s gets that
+//             occurrence's "#n" and exact time; the "- **Energy line:**" line gets the computed line; each "# budget"
+//             count drops to what the list actually uses. Then it re-runs the check and exits with its result.
+// --vocab     prints the words the checks understand (physical moves, mass classes, accents, cue syntax) and exits
 // --write     writes <project>/script/hits.json (the parsed list, absolute seconds and frames) for the scene builder
 // --coverage  scans <project>/scripts/scenes/*.cjs for hit ids (a "// H07" comment on the tween that implements it);
 //             every missing id must be listed in <project>/direction-deviations.md as "H07 — <reason>", or it's an error
@@ -31,6 +35,16 @@ const args = process.argv.slice(2);
 const flag = (k) => args.includes(k);
 const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
 const fps = Number(opt("--fps", 30));
+if (flag("--vocab")) {
+  console.log(`physical moves (need a mass class): land lands landing drop drops dropped throw throws thrown toss slam slams fall falls stack
+mass classes: feather · light · medium · heavy   (physics.md §3; the material is free text, e.g. "land medium metal dust")
+accents (counted, budget them): sheen glint dust after-image "speed line" flash shockwave ripple smear
+budget: any effect word in the move column can be budgeted: "# budget sheen 4, freeze 2, short stack 2, dust 24"
+runs: "# run H07-H08" exempts a burst from the 3-hits-in-1-s rule
+cue: the spoken word as words.json has it (case/punctuation ignored), "#n" = nth occurrence counted over the whole reel,
+     "+4f" / "-3f" = frame offset, "—" = not tied to a word. E: 1..5, exactly one E5 at 55-80% of the reel.`);
+  process.exit(0);
+}
 const src = args.find((a, i) => !a.startsWith("--") && !(i > 0 && ["--words", "--fps"].includes(args[i - 1])));
 if (!src) { console.error("usage: node hits.mjs <projectDir | direction.md> [--words words.json] [--write] [--coverage]"); process.exit(2); }
 
@@ -97,11 +111,16 @@ if (words) {
     const want = norm(cm[1]), nth = cm[2] ? Number(cm[2]) : null, off = cm[3] ? Number(cm[3]) : 0;
     const occ = words.filter((w) => norm(w.t) === want);
     if (!occ.length) { err(`${h.id}: cue "${cm[1]}" is not spoken (words.json)`); continue; }
+    // for --fix: the occurrence nearest the hit's own time
+    const kN = occ.reduce((bi, b, i) => (Math.abs(b.s + off / fps - h.t) < Math.abs(occ[bi].s + off / fps - h.t) ? i : bi), 0);
+    const near = occ[kN].s + off / fps;
+    const proposeFix = () => { if (Math.abs(near - h.t) <= 0.5) h.fix = { t: t2(near), cue: `${cm[1]}${occ.length > 1 ? `#${kN + 1}` : ""}${cm[3] ? ` ${cm[3]}f` : ""}` }; };
     let w;
-    if (nth) { w = occ[nth - 1]; if (!w) { err(`${h.id}: cue "${cm[1]}#${nth}" — the word is spoken only ${occ.length}×`); continue; } }
+    if (nth) { w = occ[nth - 1]; if (!w) { err(`${h.id}: cue "${cm[1]}#${nth}" — the word is spoken only ${occ.length}×`); proposeFix(); continue; } }
     else w = occ.reduce((a, b) => (Math.abs(b.s + off / fps - h.t) < Math.abs(a.s + off / fps - h.t) ? b : a));
     const exp = w.s + off / fps, d = f(h.t) - f(exp);
     h.cueAt = Number(t2(exp));
+    if (Math.abs(d) > 1) proposeFix();
     if (Math.abs(d) > 1) err(`${h.id}: at ${t2(h.t)} s but "${w.t}"${off ? ` ${off > 0 ? "+" : ""}${off}f` : ""} is at ${t2(exp)} s (${d > 0 ? "+" : ""}${d} f). Use ${t2(exp)}.`);
   }
 }
@@ -190,6 +209,34 @@ if (flag("--write")) {
   console.log(`wrote ${out}`);
 }
 
+if (flag("--fix")) {
+  let text = fs.readFileSync(dirFile, "utf8"), n = 0;
+  const eol = text.includes("\r\n") ? "\r\n" : "\n";
+  const rows = text.split(/\r?\n/);
+  for (const h of hits.filter((x) => x.fix)) {
+    const i = rows.findIndex((r) => new RegExp(`^\\|?\\s*${h.id}\\s*\\|`, "i").test(r));
+    if (i < 0) continue;
+    const c = rows[i].split("|"), lead = /^\s*\|/.test(rows[i]) ? 1 : 0;
+    const put = (k, v) => { const w = c[k].length; c[k] = (" " + v).padEnd(Math.max(w, v.length + 2)); };
+    put(lead + 1, h.fix.t); put(lead + 2, h.fix.cue);
+    rows[i] = c.join("|"); n++;
+    console.log(`  fixed ${h.id}: t ${h.fix.t}, cue ${h.fix.cue}`);
+  }
+  // budgets to the counts actually used
+  for (let i = 0; i < rows.length; i++) if (/^#\s*budget\s+/i.test(rows[i].trim())) {
+    rows[i] = rows[i].replace(/^(\s*#\s*budget\s+)(.+)$/i, (_, a, b) => a + b.split(",").map((part) => {
+      const mm = part.trim().match(/^(.*\S)\s+(\d+)$/); if (!mm) return part.trim();
+      const used = uses(mm[1].toLowerCase()).length; return `${mm[1]} ${Math.min(Number(mm[2]), used)}`;
+    }).join(", "));
+  }
+  // the energy line (only when the fixed list has no errors left is it final; re-run below prints it again)
+  for (let i = 0; i < rows.length; i++) if (/^\s*-\s*\*\*Energy line:\*\*/.test(rows[i])) rows[i] = rows[i].replace(/`[^`]*`/, `\`0s ${line} ${secs}s\``);
+  fs.writeFileSync(dirFile, rows.join(eol));
+  console.log(`--fix: ${n} hit row(s) fixed, budget counts and the energy line updated in ${dirFile}; re-checking\n`);
+  const { spawnSync } = await import("node:child_process");
+  const r = spawnSync(process.execPath, [process.argv[1], ...args.filter((a) => a !== "--fix")], { stdio: "inherit" });
+  process.exit(r.status ?? 1);
+}
 for (const w of warns) console.log(`  ⚠ ${w}`);
 for (const e of errors) console.log(`  ✗ ${e}`);
 if (errors.length) { console.log(`\n${errors.length} error(s), ${warns.length} warning(s)`); process.exit(1); }
