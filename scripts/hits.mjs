@@ -27,7 +27,8 @@
 // --vocab     prints the words the checks understand (physical moves, mass classes, accents, cue syntax) and exits
 // --write     writes <project>/script/hits.json (the parsed list, absolute seconds and frames) for the scene builder
 // --coverage  scans <project>/scripts/scenes/*.cjs for hit ids (a "// H07" comment on the tween that implements it);
-//             every missing id must be listed in <project>/direction-deviations.md as "H07 — <reason>", or it's an error
+//             every missing id must be listed in <project>/direction-deviations.md as "H07 — <reason>", or it's an error;
+//             each missing id also gets a "→" to-do line with the scene (from script/timing.json) and local time that plays it
 import fs from "node:fs";
 import path from "node:path";
 
@@ -59,7 +60,7 @@ if (fs.statSync(src).isDirectory()) {
   proj = ["script", "storyboard"].includes(path.basename(d)) ? path.dirname(d) : d;
 }
 
-const errors = [], warns = [];
+const errors = [], warns = [], todos = [];
 const err = (m) => errors.push(m), warn = (m) => warns.push(m);
 const f = (x) => Math.round(x * fps);
 const t2 = (x) => x.toFixed(2);
@@ -196,6 +197,13 @@ if (flag("--coverage")) {
     if (fs.existsSync(devPath)) for (const l of fs.readFileSync(devPath, "utf8").split(/\r?\n/)) { const d = l.match(/\b(H\d{2,3})\b\s*[—–:-]\s*(.+)/); if (d) dev.set(d[1], d[2].trim()); }
     const missing = hits.filter((h) => !found.has(h.id) && !dev.has(h.id));
     for (const h of missing) err(`coverage: ${h.id} (${t2(h.t)} ${h.element}: ${h.move}) is not tagged in any scene and has no line in direction-deviations.md`);
+    // one to-do line per missing hit with the scene that plays it, so every gap is closed in one batch (not one per verify round)
+    const tf = path.join(proj, "script/timing.json");
+    const scenes = fs.existsSync(tf) ? (() => { try { return JSON.parse(fs.readFileSync(tf, "utf8")).scenes || []; } catch { return []; } })() : [];
+    for (const h of missing) {
+      const sc = [...scenes].reverse().find((s) => h.t >= s.start);
+      todos.push(`→ ${h.id} at ${t2(h.t)} s${sc ? ` is in scenes/${sc.id}.cjs (local ${t2(h.t - sc.start)} s)` : ""}: put "// ${h.id}" on the tween that builds "${h.move}", or add "${h.id} — <what was built instead, and why>" to direction-deviations.md`);
+    }
     for (const id of found) if (!ids.has(id)) warn(`coverage: scenes tag ${id}, which isn't in the hit list`);
     for (const id of dev.keys()) if (!ids.has(id)) warn(`coverage: direction-deviations.md lists ${id}, which isn't in the hit list`);
     console.log(`coverage: ${hits.filter((h) => found.has(h.id)).length}/${hits.length} hits tagged in scenes, ${dev.size} logged deviations`);
@@ -239,5 +247,6 @@ if (flag("--fix")) {
 }
 for (const w of warns) console.log(`  ⚠ ${w}`);
 for (const e of errors) console.log(`  ✗ ${e}`);
+if (todos.length) { console.log(`\nto do (${todos.length}, all in one batch):`); for (const t of todos) console.log(`  ${t}`); }
 if (errors.length) { console.log(`\n${errors.length} error(s), ${warns.length} warning(s)`); process.exit(1); }
 console.log(`\nok: ${warns.length} warning(s)`);

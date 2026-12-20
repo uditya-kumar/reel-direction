@@ -107,7 +107,7 @@ The brief's last section is the machine-readable contract the builder works from
 - Every accent and signature use is its own row, or named in the `move` of the row it rides on, so the budget can be counted.
 - Light events are moves like any other: `sheen`, `light` (a lamp, display or windows coming on; never a floor outline), `dim`, `ground switch`, `rack focus`, `turn`. `sheen` is counted as an accent.
 - `# budget <effect> <n>, …` declares the effect budget; `# run Hxx-Hyy` declares an escalation run (exempt from the 3-hits-per-second rule).
-- Save the brief as `direction.md` in the project root. `scripts/hits.mjs --write` turns the block into `script/hits.json` for the builder, and `--coverage` (the builder runs it after the build) checks that every hit is implemented (a `// H07` comment on its tween) or logged in `direction-deviations.md` with the reason.
+- Save the brief as `direction.md` in the project root. `scripts/hits.mjs --write` turns the block into `script/hits.json` for the builder, and `--coverage` (the builder runs it after the build) checks that every hit is implemented (a `// H07` comment on its tween) or logged in `direction-deviations.md` with the reason. It lists every missing hit at once with a `→` line naming the scene file and local time that plays it, so the builder closes all gaps in one batch.
 
 Write in plain, direct sentences. Bold the spoken word + timestamp at the start of each bullet so the animator can scan by time. Give numbers (px, %, degrees, seconds, dB, hex). Keep each bullet to what the animator needs; skip film-school theory in the output.
 
