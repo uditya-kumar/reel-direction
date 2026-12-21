@@ -2,7 +2,7 @@
 // check that a built reel implements every hit or logs why not.
 //
 // Usage:
-//   node hits.mjs <projectDir | direction.md> [--words <words.json>] [--fps 30] [--write] [--coverage]
+//   node hits.mjs <projectDir | direction.md> [--words <words.json>] [--fps 30] [--write] [--coverage] [--require-scenes]
 //
 // The hit list is the ```hits fenced block at the end of direction.md (SKILL.md → "Hit list"):
 //   # budget glint 3, dust 2, impact 2      effect budget (counts rows whose move names the effect)
@@ -18,7 +18,7 @@
 //   error  a hit whose time is more than 1 frame off its cue word (+ offset), or whose cue word isn't spoken
 //   error  duplicate ids, E outside 1..5, malformed rows, an effect used more often than its budget
 //   error  a landing / drop / throw / slam / fall with no mass class (feather / light / medium / heavy)
-//   warn   energy: not exactly one E5, E5 outside 55–80% of the reel, no E4+ in the first 2.5 s, more than 4 s without
+//   warn   energy: not normally one E5, E5 outside 55–80% of the reel, no E4+ in the first 2.5 s, more than 4 s without
 //          an E3+, more than 3 hits in 1 s outside a declared run, no 0.3 s valley before an E4+, the same accent on two
 //          rows in a row
 // --fix       rewrites direction.md in place: a cue error whose nearest spoken occurrence is within 0.5 s gets that
@@ -41,13 +41,14 @@ if (flag("--vocab")) {
 mass classes: feather · light · medium · heavy   (physics.md §3; the material is free text, e.g. "land medium metal dust")
 accents (counted, budget them): sheen glint dust after-image "speed line" flash shockwave ripple smear
 budget: any effect word in the move column can be budgeted: "# budget sheen 4, freeze 2, short stack 2, dust 24"
+scenes: "# scene S01 H01-H07" groups consecutive hit rows; --require-scenes requires full coverage
 runs: "# run H07-H08" exempts a burst from the 3-hits-in-1-s rule
 cue: the spoken word as words.json has it (case/punctuation ignored), "#n" = nth occurrence counted over the whole reel,
      "+4f" / "-3f" = frame offset, "—" = not tied to a word. E: 1..5, exactly one E5 at 55-80% of the reel.`);
   process.exit(0);
 }
 const src = args.find((a, i) => !a.startsWith("--") && !(i > 0 && ["--words", "--fps"].includes(args[i - 1])));
-if (!src) { console.error("usage: node hits.mjs <projectDir | direction.md> [--words words.json] [--write] [--coverage]"); process.exit(2); }
+if (!src) { console.error("usage: node hits.mjs <projectDir | direction.md> [--words words.json] [--write] [--coverage] [--require-scenes]"); process.exit(2); }
 
 let proj = null, dirFile = null;
 if (fs.statSync(src).isDirectory()) {
@@ -94,6 +95,26 @@ if (!hits.length) { console.error("the hits block has no rows"); process.exit(1)
 const ids = new Set();
 for (const h of hits) { if (ids.has(h.id)) err(`${h.id}: duplicate id`); ids.add(h.id); }
 hits.forEach((h, i) => { if (i && h.t < hits[i - 1].t - 1e-6) warn(`${h.id} (${t2(h.t)}) is earlier than the row above it; keep the list in time order`); });
+
+// Validate declared scenes in row order. Legacy briefs can omit all markers.
+const markers = m[1].split("\n").map(s => s.trim()).filter(s => /^#\s*scene\b/i.test(s));
+if (!markers.length && flag("--require-scenes")) err("missing scene markers: use # scene S01 H01-H07");
+const positions = new Map(hits.map((h, i) => [h.id, i]));
+const sceneIds = new Set();
+let nextRow = 0;
+for (const marker of markers) {
+  const match = marker.toUpperCase().match(/^#\s*SCENE\s+(S\d{2,})\s+(H\d{2,3})\s*[-–]\s*(H\d{2,3})$/);
+  if (!match) { err("invalid scene marker: " + marker); continue; }
+  const [, id, first, last] = match;
+  if (sceneIds.has(id)) err(id + ": duplicate scene");
+  sceneIds.add(id);
+  const start = positions.get(first), endRow = positions.get(last);
+  if (start === undefined || endRow === undefined) { err(id + ": unknown scene endpoint in " + marker); continue; }
+  if (endRow < start) { err(id + ": reversed scene range"); continue; }
+  if (start !== nextRow) err(id + ": scene gap, overlap or incorrect order at " + first);
+  nextRow = endRow + 1;
+}
+if (markers.length && nextRow < hits.length) err("unassigned scene hits starting at " + hits[nextRow].id);
 
 // ---- words ----
 const wordsPath = opt("--words") || ["assets/audio/words.json", "assets/audio/transcript.json"].map((p) => path.join(proj, p)).find((p) => fs.existsSync(p));
@@ -155,7 +176,7 @@ for (const a of ACCENTS) {
 const idx = (id) => hits.findIndex((h) => h.id === id);
 const inRun = (h) => runs.some(([a, b]) => { const i = idx(h.id); return i >= idx(a) && i <= idx(b) && idx(a) >= 0; });
 const e5 = hits.filter((h) => h.E === 5);
-if (e5.length !== 1) warn(`energy: ${e5.length} E5 hits (${e5.map((h) => h.id).join(", ") || "none"}); a reel has exactly one climax`);
+if (e5.length !== 1) warn(`energy: ${e5.length} E5 hits (${e5.map((h) => h.id).join(", ") || "none"}); the default is one climax`);
 for (const h of e5) { const p = h.t / end; if (p < 0.55 || p > 0.8) warn(`energy: the E5 ${h.id} sits at ${Math.round(p * 100)}% of the reel (aim for 55–80%)`); }
 if (!hits.some((h) => h.E >= 4 && h.t <= 2.5)) warn("energy: no E4+ hit in the first 2.5 s (the hook peak)");
 const strong = hits.filter((h) => h.E >= 3), tailFrom = end - 2.5;

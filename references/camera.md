@@ -63,3 +63,9 @@ Each angle answers one kind of sentence. The "seen in" column is evidence from t
 - **Lock camera speed to the edit rhythm**; a push should land (settle) on a spoken keyword.
 - **The light doesn't move with the camera.** When the camera orbits, tilts or the object turns, the key stays upper-left of the frame's world: faces brighten as they come round to it and darken as they leave (`lighting-materials.md` §8).
 - **Kicks are seasoning** — on medium/heavy impacts only, one per impact, sized by mass; never constant, never on readable UI.
+
+## Repeatable setups
+
+Give each recurring setup an ID, subject, camera height and angle, framing as a fraction of the image, focus plane and free space for captions. In 3D give field of view or lens and sensor. In 2D give crop bounds and layer order. State the point that remains fixed on screen during a move.
+
+For a controlled comparison, return to the same angle, scale and exposure. Keep the input and destination visible. Follow a moving part only when its route matters. If following hides the outcome, let it cross a locked frame instead.
