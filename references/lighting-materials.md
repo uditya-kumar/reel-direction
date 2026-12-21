@@ -8,7 +8,7 @@ Source: a frame-by-frame study (2026-12-11) of two reference reels the user rate
 
 The two reels are studied for **how** they light, build and film things. Nothing they **show** is ours to reuse. Every "seen in" note and timestamp in this file is evidence that a technique works, never a shot to rebuild.
 
-**Take:** the light rig, how a material answers light, the sheen's shape and timing, one lit subject per frame, a ground whose value means something, shadows by ground, thickness and bevels, one turn per hero, layers coming off, staged breaking, real thing before metaphor, charts built from the reel's own objects, a phone that is operated, counters, honesty lines.
+**Take:** the light rig, how a material answers light, the sheen's shape and timing, one focal point per frame, a ground whose value means something, shadows by ground, thickness and bevels, one turn per hero, layers coming off, staged breaking, real thing before metaphor, charts built from the reel's own objects, a phone that is operated, counters, honesty lines.
 
 **Never take:** their subjects and props (the exchange logo, the coin pile, the flag, the key plate, the signing server, the ice block, the rocket, the chip city, the courier scooters, the round table), their metaphors, their scripts or wording, their numbers and headlines, their colour codes for concepts, their shot order, their caption look or their presenter character. A brief that contains one of these as an object has copied.
 
@@ -20,7 +20,7 @@ The two reels are studied for **how** they light, build and film things. Nothing
 2. The light rig (one per reel)
 3. Material cast (how each material answers the light)
 4. The sheen (light sweep)
-5. Glow and dimming: one lit subject
+5. Glow and dimming: one focal point
 6. Ground plan: frame-level lighting that tells the story
 7. Shadow, reflection and contact
 8. Real geometry: thickness, bevels, parts, turning
@@ -41,7 +41,7 @@ Say in section 0 which tier the reel is, because it changes what the builder may
 | **lit** | gradients on faces, bevel highlights, soft shadows, reflections, glow, sheen, blur as a pointer | `repo-reel` with its `lit.cjs` kit (DESIGN.md 5.10, since 2026-12-11), `repo-reel-3d` (real PBR), a `hyperframes` build |
 | **line** | flat 3-tone fills and ink outlines; no gradients, shadows or glows | `repo-reel` as before (the default when the brief has no tier line) |
 
-A **line** brief still uses sections 2, 5, 6, 8, 9, 10 and 12 of this file: one light direction decides which face is `g100` / `g300` / `g500`, one subject is lit and the rest drop to 45%, objects have thickness and parts, and charts are built from objects. It translates the rest: a sheen becomes a `glint` running along one ink edge, a shadow becomes the contact line (`physics.md` §9), a glow becomes the object's lamp or its floor outline lighting.
+A **line** brief still uses sections 2, 5, 6, 8, 9, 10 and 12 of this file: one light direction decides which face is `g100` / `g300` / `g500`, only unrelated background detail drops to 45%, objects have thickness and parts, and charts are built from objects. It translates the rest: a sheen becomes a `glint` running along one ink edge, a shadow becomes the contact line (`physics.md` §9), a glow becomes the object's lamp lighting.
 
 **What repo-reel's lit tier can build, so direct within it:**
 - **Has:** bevelled slabs and device bodies in gold, brushed gold, steel, aluminium, gunmetal, plastic, glass, white, paper, PCB and any enamel colour (a reel may add its own material); screws, vents, recesses, printed labels, lit displays and lamps; coins and discs that turn edge-on to face; cylinder bars and glossy flat bars; an extruded hero number; a lit phone with a light UI and a touch mark; the sheen; contact by ground (pool, mirror reflection, drop shadow, studio shadow); four grounds (dark, haze, page, studio) and the ground switch; floor outline, halo, dim / rack focus. Write them in the brief by their kit names (§13 "Kit names").
@@ -97,12 +97,12 @@ A narrow band of light that crosses a glossy face once. It is the reels' most-us
 
 Its slow cousin is the **drifting reflection**: on a polished object that holds for more than a second, the bright bands slide a few percent over the whole hold (demo1 CTA logo). Use it instead of a creeping camera to keep a hero hold alive.
 
-## 5. Glow and dimming: one lit subject
+## 5. Glow and dimming: one focal point
 
-In every frame one thing is lit and the rest sit back. The reels do it three ways, usually two at once:
+Give one action priority. Keep interacting parts, the path between them and both sides of a comparison readable. Use the strongest contrast at the point of change. For isolated objects use these techniques:
 
 1. **Its practical light turns on.** The named building's windows light in its colour while the others go grey (demo2 10.0 s processor purple, 14.0 s graphics green, 16.0 s RAM yellow).
-2. **Everything else dims and blurs.** The coins behind the clock drop to about half brightness and 6–8 px blur as the clock rises (demo1 3.0–3.4 s); the other buildings darken when one is named.
+2. **Unrelated scenery dims and blurs.** The coins behind the clock drop to about half brightness and 6–8 px blur as the clock rises (demo1 3.0–3.4 s); the other buildings darken when one is named.
 3. **The frame's edges fall off.** The 3D scene fades to black at its edges with a soft vignette, so the subject is also the brightest area.
 
 Rules:
@@ -200,7 +200,7 @@ A chart is a prop built from the reel's own objects, lit by the reel's rig.
 Section 0 gains four lines and one table:
 
 ```
-- **Render tier:** lit (repo-reel-3d) | line (repo-reel)
+- **Render tier:** lit or line. Name the builder and method separately (2D, layered 2.5D or true 3D).
 - **Light rig:** key upper-left 45°, <warm|neutral|cold>; fill right 25%; rim on top/left bevels; practicals = <which lights belong to objects>
 - **Ground plan:** dark = <what it means>, light = <what it means>; switches at <t, t, t>, each carried by <subject>
 - **Identity colours:** <concept> <hex> (object, label, caption box) …
@@ -233,3 +233,7 @@ When the brief goes to repo-reel's lit tier, section 0 uses the kit's own names,
 The physics cast's `material` column keeps `physics.md` §4's names, because it says how a thing lands, not how it looks: `gold` `goldBrushed` `steel` `aluminium` `gunmetal` `pcb` → **metal**; `glass` → **glass / screen**; `plastic` → **plastic**; `paper` `white` (a card) → **cardboard / paper**; `enamel` → metal for a coin or plate, plastic for a block. Write both columns for the same object with these pairs and never a third word.
 
 A material outside the table (ice, cloth, a plated lid) is not in the kit: write it as `mat:<name>` with its look in words and log it in the brief as built new.
+
+## Functional detail
+
+Choose details the camera will use. If a latch releases, show its seat and pivot. When the lid lifts, separate its shadow from the body and reveal the recessed lining. Specify which surfaces catch a broad highlight and which hold a narrow edge. Check that they remain distinct during the move. Keep the kit material names in the cast and record functional parts in the scene plan.

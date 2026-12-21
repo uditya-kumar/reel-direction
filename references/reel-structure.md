@@ -80,7 +80,7 @@ Every shot in the brief carries one label in brackets after its timestamp, so th
 | `[screenshot]` | a real product screenshot or footage crop | proof of a claim |
 
 Rules:
-1. **No single label runs longer than ~4 s.** If a window must stay on screen longer, cut to a `[close-up]` inside it (the toggle being clicked, the total changing) and back, or change the label another way.
+1. **Reassess after about 4 s.** Hold a setup through a changing demonstration if a cut would hide cause or break comparison. Change scale when it reveals new evidence.
 2. **The demo has at least one `[close-up]`**, on the click or the result, not on chrome.
 3. **The product's result is seen once as a `[big word]`** (120 px or more): "75 GB", "281 ms", "8× faster", the converted file name. It lands big first, then shrinks into the UI where it belongs.
 4. **A reel uses at least 4 different labels** across Hook → Extras.
@@ -101,12 +101,12 @@ A reel is shaped like music: peaks need valleys. Rate every hit in the brief fro
 | **E2** explain | one element moves (a cursor travels, a label rises, a window opens) |
 | **E3** hit | a word hit: a pop or a landing with a camera settle; the house rhythm |
 | **E4** big hit | a hero landing with the full chain, a scale jump, a signature join, a big word slam |
-| **E5** climax | the single biggest moment of the reel: the metaphor's payoff or the Extras spectacle |
+| **E5** climax | a major payoff of the reel: the metaphor's payoff or the Extras spectacle |
 
 Rules for the line:
 - **Hook peak:** an E4 (or the E5, if the hook *is* the payoff) inside the first 2.5 s.
 - **Valley before every peak:** at least 0.3 s of E1–E2 right before each E4/E5. This is the hold before a reveal.
-- **One E5,** placed at 55–80% of the reel (the metaphor payoff or the Extras shot), never in the CTA.
+- **Default to one E5 at 55–80%** with a quiet CTA. For longer explanations, justify chapter peaks or a later reveal in the energy line. Timing warnings are review prompts.
 - **No dead stretch:** never more than ~4 s without an E3 or higher (the CTA's final breathe is exempt).
 - **No wall:** at most 3 hits in any 1 s window, except one declared escalation run (a list or swarm) per section; at most 2 primary motions on screen at once, everything else secondary.
 - **Peaks are spaced:** E4+ at least ~3 s apart; never three E4 in a row without an E2 between.

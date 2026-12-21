@@ -1,6 +1,6 @@
 # Example briefs
 
-Two briefs the user approved (A, B), brought up to the current rules, and an excerpt (C) showing the newer sections: the physics cast, the effect budget, the energy line and the hit list. Match their density, specificity and the way every bullet starts with a spoken word + timestamp. Don't copy their content, metaphors or effects.
+These worked excerpts illustrate choices at different scales. A and B assume a custom renderer and CTA. C illustrates hit syntax and nonzero rebound in a custom pipeline. For repo-reel use the fixed CTA and dust with zero rebound. Include all scenes and hits in a production brief.
 
 ---
 
@@ -15,7 +15,8 @@ Script: "Over 20,000 AI models, and one command tells you which ones your PC can
 **Assets on hand:** RamPNG / cpuPNG / gpuPNG are alpha cut-outs (hero props). llmfitDemo.gif is 1527×841 landscape, dark TUI, 29 s; text is tiny, so never show it full-frame, crop 35–50%. Useful ranges: 0–2 s full model list · 2–6 s search filtering to 4 results · 8–12 s Hardware Simulation popup · ~15 s detail/score breakdown · ~22 s Plan view (run paths, tok/s). SVGs: ollama, lm-studio, windows, macos, linux.
 
 ## 0. System
-- **Core metaphor: a model has to fit.** Every model is a **model card** (rounded slab: name, GB size, fit pill). Your PC is a **slot**, a glowing open box whose depth is your memory. Cards that fit drop in; cards that don't hit the rim and bounce off. Every scene is a variation of this.
+- **Core metaphor: a model has to fit.** Every model is a **model card** (rounded slab: name, GB size, fit pill). Your PC is a **slot**, a glowing open box whose opening width represents your memory. Cards that fit drop in; cards that don't hit the rim and bounce off. Every scene is a variation of this.
+- **Scene plan.** A gauge can display capacity and a list can rank models. The slot makes the reason for rejection visible. Use a lit 3D bay with a fixed opening, two brushed rails and a recessed stop. Model **width** represents required memory. Keep the rear rail visible to judge clearance. The slot is a metaphor for the fit estimate. Use the actual tool output for the verdict.
 - **Fit colours (llmfit's own labels):** Perfect `#3DDC84`, Good lime `#C6F432` (accent), Marginal amber `#FFB020`, Too Tight red `#FF4D4D`.
 - **Motion:** interface and type calm (tags and pills blur-pop 0.3 s `E.out`, no overshoot); camera expo.out; never linear except progress bars.
 - **Physics cast (G 6000 px/s²):** model card — light, plastic, squash 6%, e 0.28, settle 10 f · the slot — heavy, static (the surface: dips 2 px when a card lands) · RAM / CPU / GPU props — medium, metal, squash 2%, e 0.15, kick 2 px · OS badges — light, plastic. Interface: calm.
@@ -44,10 +45,11 @@ Script: "Over 20,000 AI models, and one command tells you which ones your PC can
 - **"open-source" (10.24):** `OPEN SOURCE` pill with GitHub mark drops 120 px onto the wordmark's shelf (light: 6 f fall, 6% squash, rebounds 34 px, settles `y 0 → −34 → 0 → −4 → 0 over 4, 4, 2, 2 f`). Faint card wall stays in the back layer.
 
 ## 4. How it works — 11.20–22.40 s
-- **4a "It checks your RAM, CPU and graphics card":** camera tilts down into a dark PC bay; props rim-lit, slow 3–4° turn, floor shadow. **RAM (11.84)** → RamPNG, **CPU (12.48)** → cpuPNG, **graphics card (13.28)** → gpuPNG, each popping on its word with a scan beam and a spec chip. On "card" (13.84) they slide into a row and a crop of the real GIF header (detected CPU/RAM/GPU) slides under as proof, lime underline.
+- **Scene S02 · hardware check, 11.20–18.96.** Setup A looks down 35° from horizontal, 38° vertical field of view. The PC bay spans 78% of frame width. Keep the slot centre at (46%, 48%) and the caption band clear. Before, the slot is empty, with the DIMMs left, socket behind and graphics board right. During, rack focus across the seated parts on **RAM (11.84)**, **CPU (12.48)** and **graphics card (13.28)**, 12 f each, sine.inOut. Each brings up its actual detected value with a quiet tick. On **card (13.84)** match the three values to the frontal GIF header in 8 f, expo.out. Hold the header over the next crop until readable. Keep the bay beneath it. No invented hardware scan order or summed memory figure.
 - **4b "rates every model from Perfect to Too Tight":** push in on a GIF crop of Model/Score/Fit columns, rows scrolling behind. **"every model" (15.12):** lime bar runs down the Fit column. **"Perfect" (16.00):** big green PERFECT pill pops toward camera. **"Too Tight" (16.72):** red TOO TIGHT pill pops opposite; a gradient scale draws between them (green → lime → amber → red) and the pills snap to its ends.
 - **4c "with an estimated speed" (17.52–18.90):** recrop to the tok/s column (or Plan view `tps=13.4`); speedometer needle swings up (`E.out`, 14 f) and ticks the last 2° on twos; no overshoot (it is an interface dial).
-- **4d "If one's too big… still fits" (18.96–22.40) — metaphor payoff:** **"too big" (19.52):** `Q8 · 15 GB` card hovers over the slot, red bottom edge past the rim, rim flashes red. **"smaller version" (20.88–21.60):** card compresses in 3 pixel-stepped squashes (steps, mechanical click each), label ticks Q8 → Q6 → Q4 · 8 GB, outline red → amber → green. **"still fits" (22.00):** drops 160 px cleanly in (light, 7 f), 6% squash, rebound 45 px off the slot floor, settle 10 f; the slot rim flashes green on contact, PERFECT pill blur-pops. Hold 0.3 s.
+- **Scene S03 · fit, 18.96–22.40.** Return to A. On **too big (19.52)** the Q8 card spans both rails, visibly overhanging them. Hold the camera still. On **smaller version (20.88–21.60)** exchange variants in three stepped clicks. Keep the centre fixed as the card edges retract past the rails. On **still fits (22.00)** the Q4 card seats in the same opening, 160 px over 7 f, power1.in, soft click. Hold the visible clearance through the cut. Use verified sizes and status from the demo. This illustrates choosing another variant, never live conversion.
+- **Visual review.** At phone size, hide captions and check that the first card overlaps both rails and the second clears both. If the near lip hides the gap, raise A for both attempts. Confirm the selected variant against the evidence crop. Render review pending.
 
 ## 5. Extras — 22.48–26.80 s
 - **"Ollama" (22.96), "LM Studio" (23.92):** the slot becomes a hub; logo cards slide in from left/right and plug in (connector draws on, click on contact). Optional GIF crop of `Ollama: installed`.
@@ -64,15 +66,23 @@ Music ducked to −18 dB under voice (110–120 BPM pluck/synth). One sound per 
 ## Hit list (excerpt; a full brief lists every hit)
 ```hits
 # budget glint 3, rim hit 2
+# scene S01 H01-H05
+# scene S02 H06-H09
+# scene S03 H10-H11
+# scene S04 H12-H12
 id  | t     | cue      | E | element        | move                       | spec
 H01 | 0.48  | 20,000   | 4 | counter        | land heavy metal           | drop 240 px (8 f), squash 2%, kick 4 px
 H02 | 1.36  | —        | 3 | counter        | count                      | lands 20,000, last 6 f on twos
 H03 | 2.88  | command  | 3 | Enter key      | [MI: keycap] press         | down 2 f, up 4 f
 H04 | 7.84  | even     | 4 | 70B card       | rim hit, land light plastic | drop 180 px (7 f), tilt 12° about the corner, rim dips 2 px
 H05 | 8.96  | llmfit   | 4 | wordmark       | particle reform            | expo.inOut 0.6 s, 1-frame flash 40%
-H06 | 19.52 | big      | 4 | Q8 card        | rim hit                    | hovers, rim flashes red
-H07 | 22.00 | fits     | 5 | Q4 card        | land light plastic         | drop 160 px, e 0.28, settle 10 f, rim flash green
-H08 | 27.36 | FIT      | 3 | comment box    | [MI: typing]               | 3 chars ending on the word
+H06 | 11.84 | RAM | 3 | DIMMs | rack focus | 12 f
+H07 | 12.48 | CPU | 3 | socket | rack focus | 12 f
+H08 | 13.28 | graphics | 3 | board | rack focus | 12 f
+H09 | 13.84 | card | 3 | header | match | 8 f
+H10 | 19.52 | big      | 4 | Q8 card        | rim hit                    | hovers, rim flashes red
+H11 | 22.00 | fits     | 5 | Q4 card        | land light plastic         | drop 160 px, contact on cue, settle 10 f
+H12 | 27.36 | FIT      | 3 | comment box    | [MI: typing]               | 3 chars ending on the word
 ```
 
 ---
