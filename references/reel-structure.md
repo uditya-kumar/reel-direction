@@ -17,14 +17,14 @@ How each beat of a 20–60 s vertical reel should be directed so viewers don't s
 
 **Meet / reveal (2–3 s)**
 - The problem object transforms into the product (morph, particle reform, collapse→bloom). Don't cut to a blank title card; keep the world continuous.
-- Brand moment: name/logo with one elastic or back emphasis, a flash frame on the merge, badges for "free", "open-source" dropping in on their words.
+- Brand moment: name/logo with one push-in emphasis, a flash frame on the merge, badges for "free", "open-source" dropping in on their words.
 
 **How it works / demo (the longest part)**
 - Show, don't tell: a real or replica UI, big, cropped, with a large cursor. One action per phrase.
 - Every listed item (specs, formats, labels) gets its own hit on its spoken frame — in the order spoken.
 - Use the metaphor to explain the hardest idea. This is where the reel earns saves.
 - Insert real product proof (screenshot/footage crop) on the claim it proves.
-- Vary shot scale every 1.5–2.5 s: wide → close → detail → wide.
+- Vary shot scale every 1.5–2.5 s: wide → close → detail → wide, with something changing inside each shot every 0.5–0.8 s (a move, a push-in, a value swap).
 
 **Extras / compatibility (3–5 s)**
 - Highest energy, and the reel's one **spectacle** shot (1.5–2.5 s, the shot that could never be a slide). Pick it from what the line claims, not by habit. A plain row of logos popping on each name is the template look; logos appear inside the shot below, still hitting their spoken frames.
@@ -34,7 +34,7 @@ How each beat of a 20–60 s vertical reel should be directed so viewers don't s
 | works everywhere ("Windows, Mac and Linux", "with Ollama and LM Studio") | **object-lock swap** | the hero object/artefact stays fixed at frame centre while each host world (its real logo + a quick light replica of its screen/desktop) swaps in behind it on that name's spoken frame |
 | speed, automation, "at once" | **cascade** | one action ripples through 20–40 objects in a chain, 4 f apart at first and accelerating, camera riding the front |
 | quantity ("hundreds", "every file") | **wall, pulled back from** | many real items (≈ 40 in view at the widest), one event crossing them |
-| precision ("to the exact…") | **dive to the detail** | three hard-cut steps (×4, ×16, ×64) down to the one digit/pixel/line it got right |
+| precision ("to the exact…") | **dive to the detail** | one continuous **scale dive** (3–5 levels × 0.35–0.45 s, about 1.8 s; `references/move-list.md`) down to the one digit/pixel/line it got right, landing on a clean diagram |
 | transformation ("turns X into Y") | **morph chain** | one element becomes 4–6 things in a row with no cut |
 | variety ("any format", "anything") | **accelerating montage** | 8–12 examples on hard cuts at 7, 7, 5, 5, 4, 3, 3 f, each framed differently |
 
@@ -89,7 +89,7 @@ Rules:
 
 ## Reading time
 
-Every piece of on-screen text stays **fully settled and readable for at least words ÷ 3 + 0.5 s** (a 6-word hook text = 2.5 s, a 2-word tag = 1.2 s, the CTA keyword ≥ 1.0 s). If a beat is shorter than that, cut words from the graphic, never the hold. Captions are exempt (they follow the voice).
+Every piece of on-screen text stays **fully settled and readable for at least words ÷ 3 + 0.5 s** (a 6-word hook text = 2.5 s, a 2-word tag = 1.2 s, the CTA keyword ≥ 1.0 s). If a beat is shorter than that, cut words from the graphic, never the hold. While text reads, the frame still changes every 0.5–0.8 s around it (a push-in, a pop, a second element); a frame with nothing moving stays under 1.2 s. Captions are exempt (they follow the voice).
 
 ## Energy curve
 
@@ -116,7 +116,7 @@ Put the line in section 0 as one row per second (`0s ▆▇▃▂▅▃ … 30s`
 
 ## Retention rules
 
-- Change something visible at least every 2.5 s (a cut, a camera move, a new element, a colour shift).
+- Change something visible every 0.5–0.8 s (a cut, a camera move, a new element, a value swap), and never leave the frame still longer than about 1.2 s. The one exception is a **hold** on a key number, up to 2 s, while the captions keep the frame alive (`references/move-list.md`). `hits.mjs` warns on any gap over 1.2 s between hits.
 - One focal point per moment; dim everything else.
 - Captions: karaoke/word-by-word with a highlighted keyword box; keywords are the nouns and numbers that carry the claim.
 - Pattern interrupts every ~6–8 s: a scale change, a colour flip, a sound drop, a direction change.

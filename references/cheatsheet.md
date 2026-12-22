@@ -15,15 +15,15 @@ The two reels are studied for **how** they light, build and film things.
 **The test:** for every lit object, material, metaphor and chart in a brief, ask "does this come from *this* script's…
 
 ### 1. Render tier  `lighting-materials.md:35`
-Say in section 0 which tier the reel is, because it changes what the builder may draw.
+Say in section 0 which world style and which tier the reel is, because they change what the builder may draw.
 | Tier | What it allows | Builder |
 | --- | --- | --- |
-| **lit** | gradients on faces, bevel highlights, soft shadows, reflections, glow, sheen,… | `repo-reel` with its `lit.cjs` kit (DESIGN.md 5.10, since 2026-12-11),… |
-| **line** | flat 3-tone fills and ink outlines; no gradients, shadows or glows | `repo-reel` as before (the default when the brief has no tier line) |
+| **lit** | gradients on faces, bevel highlights, soft shadows, reflections, glow, sheen,… | `repo-reel` with its `lit.cjs` kit or rendered 3D images (DESIGN.md 0.3,… |
+| **line** | flat 3-tone fills and ink outlines; no gradients, shadows or glows | `repo-reel`'s line world (the default when the brief has no style or tier line) |
 A **line** brief still uses sections 2, 5, 6, 8, 9, 10 and 12 of this file: one light direction decides which face is…
 **What repo-reel's lit tier can build, so direct within it:**
 - **Has:** bevelled slabs and device bodies in gold, brushed gold, steel, aluminium, gunmetal,…
-- **Fixed in repo-reel, so don't direct against it:** the drop dust with no bounce on every landing,…
+- **Fixed in repo-reel, so don't direct against it:** the core rules (DESIGN.md 0.1: one subject per…
 - **Not in the kit yet** (each is built new in that reel's project, or logged as a deviation; say so…
 
 ### 2. The light rig  `lighting-materials.md:51`
@@ -72,7 +72,7 @@ In every frame one thing is lit and the rest sit back.
 2. **Everything else dims and blurs.** The coins behind the clock drop to about half brightness and…
 3. **The frame's edges fall off.** The 3D scene fades to black at its edges with a soft vignette, so…
 Rules:
-- **No floor outline.** Never draw a coloured ring or outline on the ground round a subject (the…
+- **No floor outline.** Never draw a coloured ring or outline on the ground round a subject.
 - **Glow is identity colour, used as a pointer.** Each concept in this reel's script gets one colour…
 - **One glow at a time.** When the subject changes, the old glow dims over 6–8 f as the new one rises.
 - **Glow is soft and small:** 10–24 px, 25–40% opacity, on dark grounds only.
@@ -296,14 +296,14 @@ Even in 2D, direct a virtual camera.
 ### Moves  `camera.md:5`
 | Move | What | Ease / speed | Use |
 | --- | --- | --- | --- |
-| **Push-in** (dolly in) | move toward subject | `expo.out` 0.8–1.5 s, 10–20% | focus, importance, "look at this" |
-| **Pull-out / zoom-out** | move away to reveal context | `expo.out` 1.5–2.5 s | scale reveals ("it's hundreds"), hook openers |
-| **Settle-and-hold** | a short push (≈ 1–3%) that lands within ~1.1 s and then holds still | `expo.out` / repo-reel `E.cam` | keeps a scene's start alive without crawling. A whole-scene creep only for… |
+| **Push-in** (dolly in) | move toward subject, then hold | `cam` 0.3–0.6 s, up to 1.3× | focus, importance, "look at this"; paired with a whip-off on what leaves (move… |
+| **Pull-out / zoom-out** | move away to reveal context | `cam` 0.4–0.8 s (a reversed scale dive across levels) | scale reveals ("it's hundreds"), hook openers |
+| **Scale dive** | one continuous zoom through 3–5 nested levels, each fading in at the centre of… | 0.35–0.45 s a level, about 1.8 s; in → none → out | "inside it", "down to the one…": the way down a scale ladder, once per reel,… |
 | **Truck / pan** | lateral move | `power2.inOut` | follow an object, travel across a UI |
 | **Pedestal / tilt** | vertical move | `power2.inOut` | 9:16 loves vertical travel: top → bottom reveals |
 | **Orbit / arc** | rotate around subject (3D or fake via parallax) | `sine.inOut` 2–4 s, 10–25° | hero product shots, 3D props |
 | **Crash zoom** | very fast zoom with blur, often with a whoosh/impact | 0.15–0.25 s, `expo.in` | punchline, surprise, emphasis |
-| **Whip** | fast pan with motion blur | 0.2–0.3 s | transitions |
+| **Whip-off** | what leaves whips sideways with heavy motion blur while a push-in starts on… | 0.13–0.2 s, `in` | the quickest change of subject without a cut (move list) |
 | **Dutch tilt** | 3–8° roll | — | tension, error, chaos (rare) |
 | **Rack focus** | shift depth of field between planes | 0.4–0.6 s | direct attention without cutting |
 | **Follow / tracking** | camera follows the cursor/object with 2–4 frame lag | spring | demos, drag-and-drop |
@@ -339,8 +339,8 @@ Each angle answers one kind of sentence.
 - Centre-weighted for hooks (eye lands mid-screen on scroll), offset for demos (cursor path needs…
 
 ### Rules  `camera.md:56`
-- **Something always lives, the camera doesn't crawl.** On a hold, the subject breathes (a lamp, a…
-- **Camera eases are expo/power, never linear** (except continuous orbit).
+- **Something always lives, the camera doesn't crawl.** Moves are quick (a push-in lands in 0.3–0.6…
+- **Camera eases are cam/expo/power, never linear** (except continuous orbit and the middle levels…
 - **Motivate camera with story:** push in on the moment of understanding, pull out for scale, follow…
 - **Don't fight the subject:** if a big element is animating, keep the camera calm (and vice versa).
 - **The camera goes to the event:** it holds while the cursor/person acts, then moves on the…

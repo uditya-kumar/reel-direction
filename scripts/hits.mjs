@@ -21,6 +21,7 @@
 //   warn   energy: not exactly one E5, E5 outside 55–80% of the reel, no E4+ in the first 2.5 s, more than 4 s without
 //          an E3+, more than 3 hits in 1 s outside a declared run, no 0.3 s valley before an E4+, the same accent on two
 //          rows in a row
+//   warn   pace: a gap over 1.2 s between two hits (2 s after a row whose move says "hold"), outside the last 1.5 s
 // --fix       rewrites direction.md in place: a cue error whose nearest spoken occurrence is within 0.5 s gets that
 //             occurrence's "#n" and exact time; the "- **Energy line:**" line gets the computed line; each "# budget"
 //             count drops to what the list actually uses. Then it re-runs the check and exits with its result.
@@ -41,6 +42,8 @@ if (flag("--vocab")) {
 mass classes: feather · light · medium · heavy   (physics.md §3; the material is free text, e.g. "land medium metal dust")
 accents (counted, budget them): sheen glint dust after-image "speed line" flash shockwave ripple smear
 budget: any effect word in the move column can be budgeted: "# budget sheen 4, freeze 2, short stack 2, dust 24"
+moves (move-list.md): enter exit pop swap whip-off push-in "scale dive" pull-out land hold
+pace: no gap over 1.2 s between hits; a row whose move says "hold" may be followed by up to 2 s
 runs: "# run H07-H08" exempts a burst from the 3-hits-in-1-s rule
 cue: the spoken word as words.json has it (case/punctuation ignored), "#n" = nth occurrence counted over the whole reel,
      "+4f" / "-3f" = frame offset, "—" = not tied to a word. E: 1..5, exactly one E5 at 55-80% of the reel.`);
@@ -173,6 +176,13 @@ for (const w of walls) warn(`energy: more than 3 hits within 1 s at ${w}; thin i
 for (const h of hits.filter((x) => x.E >= 4)) {
   const before = hits.filter((x) => x !== h && x.t < h.t - 1e-6 && x.t > h.t - 0.3 && x.E >= 3);
   if (before.length) warn(`energy: no valley before ${h.id} (E${h.E} at ${t2(h.t)}): ${before.map((x) => `${x.id} E${x.E}`).join(", ")} within 0.3 s before it`);
+}
+// pace (move-list.md): something changes every 0.5-0.8 s, so no gap between hits may pass 1.2 s; a row whose move
+// says "hold" (a key number held still) may be followed by up to 2 s; the last 1.5 s (the CTA tail) is exempt
+const paceFrom = end - 1.5;
+for (let i = 1; i < hits.length; i++) {
+  const a = hits[i - 1], g = hits[i].t - a.t, cap = /\bhold\b/i.test(a.move) ? 2 : 1.2;
+  if (g > cap + 1e-6 && a.t < paceFrom) warn(`pace: ${t2(g)} s between ${a.id} (${t2(a.t)}) and ${hits[i].id} (${t2(hits[i].t)}) with no hit; the cap is ${cap} s${cap === 2 ? " after a hold" : " (2 s if the row before is a hold)"}`);
 }
 
 // ---- the energy line ----

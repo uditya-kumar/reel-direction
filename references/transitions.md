@@ -2,6 +2,8 @@
 
 A transition should be *motivated*: it carries shape, colour, motion direction or the story metaphor from one shot to the next. A viewer should feel continuity, not notice an effect. Pick from this catalogue by the reason column.
 
+The moves of the shared move list (`move-list.md`: whip-off, push-in, scale dive, enter, exit) keep its timings here. The pace rule holds across every join: something changes every 0.5–0.8 s and no frame is still past about 1.2 s, so a transition is never a pause.
+
 ## Catalogue
 
 | Transition | How | Duration / ease | Reason to use |
@@ -9,15 +11,16 @@ A transition should be *motivated*: it carries shape, colour, motion direction o
 | **Hard cut on the word** | cut on the first syllable of a new phrase | 0 frames | the default; fastest; best when the next shot is a new idea |
 | **Smash cut** | cut from a quiet/slow frame to a loud/fast one, with an SFX hit | 0 frames | contrast: problem → solution, silence → punch |
 | **Match cut (shape)** | an object's shape becomes a similar shape in the next shot (circle → ring, card → window) | 0–6 frames | continuity of the metaphor |
-| **Shared element transition** | one element (the hero tag, a file icon, the logo) stays on screen and moves/scales from its spot in shot A to its new role in shot B, while everything around it changes | 0.4–0.7 s, `power3.inOut` / `expo.inOut` | the most seamless way to connect two states. The hero object carries the viewer's eye across the change |
+| **Shared element transition** | one element (the hero tag, a file icon, the logo) stays on screen and moves/scales from its spot in shot A to its new role in shot B, while everything around it changes | 0.3–0.5 s, `power3.inOut` / `expo.inOut` | the most seamless way to connect two states. The hero object carries the viewer's eye across the change |
 | **Match cut (position)** | next shot's focal point sits exactly where the last one was | 0 frames | keeps the eye anchored; feels seamless |
-| **Match zoom** | zoom into an object until it fills frame and becomes the next scene's background (or pull out to reveal it was on a screen) | 0.6–1.2 s, `expo.inOut` | "it's inside the PC / the app" reveals |
+| **Match zoom** | zoom into an object until it fills frame and becomes the next scene's background (or pull out to reveal it was on a screen) | 0.4–0.6 s, `expo.inOut` | "it's inside the PC / the app" reveals, one level |
+| **Scale dive** (move list) | one continuous zoom through 3–5 nested levels; each level fades in at the centre of the last, landing on a clean diagram; reversed, a pull-out | 0.35–0.45 s a level (about 1.8 s), in → none → out; no blur, no fade to black, no hard cut | "inside it, down to the one…": the whole way down a scale ladder in one move. Once per reel |
 | **Zoom-through / push-through** | camera flies through an element (a letter, a screen, a hole) into the next scene | 0.4–0.7 s, `expo.in` → `expo.out` | energy + spatial continuity |
-| **Whip pan** | fast horizontal/vertical slide with heavy motion blur, next shot arrives from the blur | 0.2–0.3 s, `expo.inOut` | quick topic change, list of features |
+| **Whip-off + push-in** (move list) | what leaves whips off sideways with heavy motion blur while the camera pushes in on what stays (up to 1.3×) | whip 0.13–0.2 s `in`, push 0.3–0.6 s `cam` | the quickest change of subject inside one world; topic changes, lists of features |
 | **Morph** | one object transforms into another (window → point → ring, particles → logo) | 0.4–0.7 s, `power3.inOut` | "this becomes that" — the strongest storytelling transition |
-| **Collapse / suck-in** | scene scales down into a point (cursor, icon), the next scene blooms out of it | 0.3 s in (`power4.in`) + 0.4 s out (`expo.out`; `back.out` only where the house allows springs) | "there's no window — it's just here" |
-| **Bloom / burst out** | new scene expands radially from a point | 0.4–0.5 s, `expo.out` (`back.out` only where the house allows springs) | reveal from a source (cursor, click, logo) |
-| **Frame swap (tilt slide)** | the current screenshot/UI frame slides out left tilting −7°, the next frame comes in from the right tilted +7°, straightens and drops 40 px onto its spot with drop dust | 0.36 s out (`E.in`) + 0.3 s in + 0.12 s drop | **the default way to change screenshots in repo-reel** (the user's rule, 2026-12-10): move the frames, never slide the picture inside one frame |
+| **Collapse / suck-in** | scene scales down into a point (cursor, icon), the next scene blooms out of it | 0.3 s in (`power4.in`) + 0.3 s out (`expo.out`) | "there's no window — it's just here" |
+| **Bloom / burst out** | new scene expands radially from a point | 0.3–0.4 s, `expo.out` | reveal from a source (cursor, click, logo) |
+| **Frame swap (tilt slide)** | the current screenshot/UI frame slides out left tilting −7°, the next frame comes in from the right tilted +7°, straightens and drops 40 px onto its spot with drop dust | 0.36 s out (`E.in`) + 0.3 s in + 0.12 s drop | **the default way to change screenshots in repo-reel**: move the frames, never slide the picture inside one frame |
 | **Frame drop** | a screenshot container falls ~300 px into place and lands flat with drop dust and a 4 px kick | 0.32 s fall, `power1.in` | a real app window or popup arriving on its own (opened by a click) |
 | **Mask wipe (shape)** | a shape (circle, pill, the hero object's silhouette) wipes the next shot in | 0.4–0.6 s, `expo.inOut` | branded continuity — use the reel's own shape |
 | **Iris / circle reveal** | circle grows from a focal point | 0.4–0.6 s, `expo.out` | spotlight on one element |
@@ -33,7 +36,7 @@ A transition should be *motivated*: it carries shape, colour, motion direction o
 | **J-cut / L-cut (audio)** | next shot's sound starts before its picture (J) or last shot's sound carries over (L) | 4–10 frames lead | makes cuts feel smooth and intentional |
 | **Cross-dissolve** | opacity blend | 0.3 s | only for time passing or a soft montage — otherwise avoid |
 
-### Object-led joins (from the reference reels, 2026-12-11)
+### Object-led joins (from the reference reels)
 
 The two reference reels (`lighting-materials.md`) almost never cut. In 200 s they change subject about sixty times and nearly every change is one of these: the next subject is **made from, found inside, or pushed in by** the current one. Prefer them over a hard cut whenever A and B are physical objects. The **mechanism** is the learning; the objects in the "reason" column are the reference's own and are there as evidence only. Use the move with this reel's objects, never theirs.
 
@@ -61,7 +64,7 @@ The two reference reels (`lighting-materials.md`) almost never cut. In 200 s the
 
 - **Cut on the phrase start, never mid-word.** The cut frame is the frame of the first syllable (or 1–2 frames before it).
 - **Carry the motion vector.** If the outgoing shot moves right, the incoming shot continues right. Reversing direction across a cut jars.
-- **Match energy to the beat.** Hook and "many at once" moments get whips/push-throughs; explanation beats get match cuts and morphs; CTA gets convergence.
+- **Match energy to the beat.** Hook and "many at once" moments get whip-offs with push-ins and push-throughs; explanation beats get match cuts and morphs; CTA gets convergence.
 - **Budget.** In a 30 s reel use 2–3 signature transitions (morph, match-zoom, collapse/bloom) and hard cuts everywhere else. A different fancy transition at every seam reads as a template.
 - **Repeat the signature.** If the ring blooms out of the cursor in the twist, the same bloom returns in the demo — recognition is the payoff.
 - **Every transition gets an SFX** (whoosh, swish, pop, suck, impact). Silent transitions feel unfinished.
@@ -80,4 +83,4 @@ List every section seam as `time | last subject of A | first subject of B | what
 5. **Vary the class:** two joins of the same class in a row are fine; three is a pattern, change the third.
 6. **A join that can't be made clean becomes a simpler one.** A hard cut on the word beats a broken transition.
 
-Classes: carry the subject · re-form / emerge (B made from or out of A) · conveyor · match on shape · the word still being read · movement through the cut · cause and effect (A ends on the click, B is its result forming where it happened) · camera into/out of the object · hard cut on the word.
+Classes: carry the subject · scale dive / whip-off + push-in · re-form / emerge (B made from or out of A) · conveyor · match on shape · the word still being read · movement through the cut · cause and effect (A ends on the click, B is its result forming where it happened) · camera into/out of the object · hard cut on the word.
