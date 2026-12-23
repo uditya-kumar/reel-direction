@@ -20,7 +20,7 @@ Weight, gravity, materials and impacts are in `physics.md`; clicks, toggles, typ
 
 The ease carries the emotion. Choose it for what the object *is* (weight, material, mood), not for variety.
 
-**Two families (physics.md §1).** Interface and type (windows as UI, buttons, captions, labels, tags that appear on a word, the camera) never overshoot: in repo-reel they use its own ease set (`E.out`, `E.outQ`, `E.inOut`, `E.in`, `E.cam`). Mass objects (things that fall, are thrown, dropped, slammed) get their overshoot from physics (gravity, rebound, settle), not from an ease. The `back`, `elastic` and `bounce` rows below are the vocabulary for pipelines whose house style allows them; for repo-reel write the physics instead (`physics.md`), and use the `back` row only for the caption keyword box.
+**Two families (physics.md §1).** Interface and type (windows as UI, buttons, captions, labels, tags that appear on a word, the camera) never overshoot: in repo-reel they use its own ease set (`E.out`, `E.outQ`, `E.inOut`, `E.in`, `E.cam`). Mass objects (things that fall, are thrown, dropped, slammed) get their overshoot from physics (gravity, rebound, settle), not from an ease. No preset spring eases (`back`, `elastic`, `bounce`): for an overshoot, write the physics (`physics.md`). The one exception in repo-reel is the caption keyword box's own pop, which the builder handles. The named moves (enter, exit, pop, swap, whip-off, push-in, scale dive, land, hold) and their timings come from `move-list.md`.
 
 | Ease | Feel | Use for | Avoid for |
 |---|---|---|---|
@@ -31,30 +31,28 @@ The ease carries the emotion. Choose it for what the object *is* (weight, materi
 | `expo.inOut` / `power4.inOut` | dramatic transfer | whip transitions, push-throughs, object moving across frame with intent | quick UI |
 | `power2.in` / `power3.in` | accelerating away, gravity | **exits**, falls, things leaving frame, being sucked in | entrances (feels like it stalls) |
 | `power4.in` | suction | collapse into a point / cursor / logo | — |
-| `back.out(1.4–1.8)` | overshoot then settle; friendly, "pop" | **tag/pill/icon/badge entrances**, buttons, stickers | heavy objects, serious tone |
-| `back.in(1.5)` | wind-up before leaving | exits with personality (anticipation) | fast cuts |
-| `back.inOut` | anticipation + overshoot | swap / morph of a UI element | — |
-| `elastic.out(1, 0.3–0.5)` | springy wobble, rubbery | **one hero emphasis** per section: a logo landing, a keyword stamp, a count landing, a toggle | lists, text blocks, anything repeated often — it becomes cartoony fast |
-| `bounce.out` | dropped object hitting a floor | quick sketches only; a real drop is written with gravity and the class's rebound (`physics.md` §2–3), which times the bounces from the drop height | sideways moves, UI, any reel whose house bans it (repo-reel) |
 | `power1.in` / `power1.out` | constant gravity (quadratic) | **falls** (`in`) and the rise after a rebound (`out`); with linear x it draws a true throw parabola | anything that isn't falling |
 | `steps(n)` | mechanical, digital, stop-motion | counters ticking, terminal typing, pixel squash, loading segments, retro/glitch | organic motion |
 | `circ.out` | sharp arrival, abrupt settle | lightning-fast UI snaps, cursor snaps to target | gentle beats |
 | `linear` / `none` | constant | continuous rotation, progress bars, marquee scrolls, particles | **anything that starts or stops** — it looks robotic |
 | custom spring (stiffness/damping) | physical | when a sim feels better than a curve: magnetic hover, drag lag | — |
 
-Rule of thumb: **expo for camera, calm outs for interface, power for moves, power.in for exits, gravity (power1) for falls, physics rebounds for mass, steps for machines, linear only for loops.** Where the house allows springs: back for pops, elastic at most once per section.
+Rule of thumb: **expo for camera, calm outs for interface, power for moves, power.in for exits, gravity (power1) for falls, physics rebounds for mass, steps for machines, linear only for loops.**
 
 ## 2. Duration table (at 30 fps)
 
 | Action | Duration | Frames |
 |---|---|---|
-| Micro pop (tag, icon, dot) | 0.25–0.35 s | 8–10 |
-| Card / panel entrance | 0.4–0.6 s | 12–18 |
-| Headline / logo entrance | 0.5–0.8 s | 15–24 |
-| Exit (always faster than entry) | 0.2–0.3 s | 6–9 |
-| Camera push / pull | 0.8–2.5 s | 24–75 |
-| Whip / smash transition | 0.15–0.3 s | 4–9 |
-| Morph / match transition | 0.4–0.7 s | 12–21 |
+| Micro pop (tag, icon, dot): **pop** | 0.2 s | 6 |
+| Card / panel / window entrance: **enter** | 0.2–0.3 s | 6–9 |
+| Headline / logo entrance | 0.3–0.4 s | 9–12 |
+| Exit (always faster than entry): **exit** | 0.13–0.2 s | 4–6 |
+| Value swap: **swap** | 0.2–0.25 s | 6–8 |
+| Camera push-in: **push-in** | 0.3–0.6 s, up to 1.3× | 9–18 |
+| Whip-off / smash transition: **whip-off** | 0.13–0.2 s | 4–6 |
+| Scale dive (3–5 levels): **scale dive** | 0.35–0.45 s a level, about 1.8 s | 11–14 a level |
+| Morph / match transition | 0.3–0.5 s | 9–15 |
+| Hold on a key number: **hold** | up to 2 s | up to 60 |
 | Hold before reveal | 0.3–0.5 s | 9–15 |
 | Counter roll-up | 0.5–0.9 s | 15–27 |
 | Flash frame | 1–2 frames | — |
@@ -70,7 +68,7 @@ These are the foundation (Disney's 12 principles). A brief should apply every on
 2. **Anticipation** (prepare the action). Add a 2–4 frame wind-up opposite to the move: scale 0.95 before a pop, pull back 10 px before a launch, a cursor hesitating before a click. On a bigger scale, a 0.3–0.5 s hold or riser before a reveal is anticipation for the whole edit. Eases: `back.in`, `back.inOut`.
 3. **Staging** (the main action reads clearly). Have one focal point per moment. Dim everything else (opacity 40–60%, blur 4–8 px), frame the subject in the upper-middle safe area, and never stage a key action under the captions or the Instagram UI. Give silhouettes contrast against the background.
 4. **Straight ahead vs pose to pose** (how motion is built). Pose to pose is the default for motion graphics: define the key poses on the spoken hit frames and let eases fill in between (GSAP tweens and keyframes work this way). Straight ahead is for organic, unpredictable motion: particles, smoke, liquid, physics sims, scribbles drawing themselves, hand-drawn boil. In the brief, say which one a shot uses when it isn't obvious ("keys on 11.84 / 12.48 / 13.28" vs "simulated particle burst").
-5. **Follow through and overlapping action** (parts move at different rates). Parts of an object arrive at different times: the card lands, its label settles 2 frames later, and its shadow 2 frames after that. A logo's letters overlap by 30–50 ms. A stopped object wobbles once (elastic or a small damped rotation). Nothing stops all at once.
+5. **Follow through and overlapping action** (parts move at different rates). Parts of an object arrive at different times: the card lands, its label settles 2 frames later, and its shadow 2 frames after that. A logo's letters overlap by 30–50 ms. A stopped object wobbles once (a small damped rotation, written as physics). Nothing stops all at once.
 6. **Slow in and slow out** (acceleration). Nothing starts or stops at full speed, which is the whole reason for eases. `power`/`expo` for moves, `sine` for breathing. `linear` only for things that never start or stop on screen.
 7. **Arcs** (natural curved paths). Objects travel on slight curves, not straight lines. Tags fly out of a cursor along curved paths, dropped files arc into the folder, cameras orbit. Use motion paths or offset x/y eases (different eases on x and y create an arc).
 8. **Secondary action** (supports the main move). Small actions that add to the main one without competing with it: a glow pulse when something lands, the shadow shrinking as an object lifts, a particle puff on impact, a slot rim flashing, a key press lighting up. Keep them smaller and shorter than the primary action.
@@ -80,7 +78,7 @@ These are the foundation (Disney's 12 principles). A brief should apply every on
 12. **Appeal** (attractive and engaging). Clean, readable shapes and a limited palette tied to meaning. A charismatic hero object with a "personality" in how it moves (eager pop, heavy thud). Pleasing rhythm, generous negative space, good typography and polish (motion blur, subtle grain or glow). If a frame paused at random wouldn't look good as a still, fix it.
 
 **Supporting craft that builds on the 12:**
-- **Overshoot and settle:** the motion-graphics form of follow-through and exaggeration (`back`/`elastic`).
+- **Overshoot and settle:** the motion-graphics form of follow-through and exaggeration, for mass objects only and by physics (`physics.md`), never as an ease on interface or type.
 - **Drag and lag:** a dragged object trails its leader (the cursor) by 2–4 frames and tilts 5–10° toward travel (follow-through plus arcs).
 - **Motion blur:** on anything moving more than about 40 px/frame, with a 180° shutter look. Whips need it.
 - **Never fully still, but never crawling:** on a hold, one small thing lives on the subject (a lamp breathing 1 ↔ 1.015, a glint, an idle cursor, a stepped caret). The whole frame and the camera do not drift (in line-art reels a slow full-frame drift makes thin outlines shimmer).
@@ -113,7 +111,7 @@ Spacing: 30–50 ms per item for groups ≤ 20; for big fields stagger by ring/r
 **The hero move (the full action chain).** Anticipation → acceleration → primary action → overshoot → recovery → settle. Use the whole chain on the 1–3 most important moves of the reel (logo landing, the metaphor payoff, the CTA keyword), and shorter versions everywhere else. Stating every phase on every tag pop would make the brief bloated and the reel rubbery. Example for a card dropping into a slot: (a light, cardboard card, dropped 240 px) rises 8 px and squashes to 0.95 (3 f) → falls `power1.in` (8 f, from the reel's gravity) → contact with the slot's floor (F; the slot rim flashes) → squashes 7% on F + 1 → rebounds 66 px (e 0.28) and falls back (`power1.out` / `power1.in`, 4 + 4 f) → second contact, 3% squash → settles `y 0 → −4 → 0, scaleY 0.97 → 1.01 → 1 over 3, 3, 4 f`.
 
 **Physical behaviours to direct by name** (numbers for each mass class and material are in `physics.md`)
-- *Spring motion*: physics-style easing (stiffness and damping, or `elastic.out(1, 0.4–0.6)` as a stand-in). Low damping is lively and wobbly, high damping is calm and premium. Use it for things that are dragged, hovered or flicked, because a curve can't react to the speed they're moving at.
+- *Spring motion*: physics-style easing (stiffness and damping). Low damping is lively and wobbly, high damping is calm and premium. Use it for things that are dragged, hovered or flicked, because a curve can't react to the speed they're moving at.
 - *Inertia & momentum*: a moving object keeps going after its driver stops. A flicked card slides on and decelerates (`power3.out`, distance in proportion to speed). A dragged file overshoots the cursor's stop point by 10–20 px and comes back. Heavy objects take longer to start and stop than light ones, and the difference is how weight reads.
 - *Bounce & settle*: each rebound is the previous height × the class's e (light 0.25–0.32, medium 0.12–0.18, heavy ≤ 0.08), timed by the reel's gravity, stopping under 3 px. This only works with a floor or a surface to bounce off.
 - *Elastic recovery*: after squash, impact or a press, the shape returns to its original form through a slight opposite overshoot (squash 10% → stretch 3% → 1). The press-and-release of a keycap or button is the classic use.
@@ -121,13 +119,13 @@ Spacing: 30–50 ms per item for groups ≤ 20; for big fields stagger by ring/r
 - *Subtle idle motion*: anything held on screen breathes. Scale 1 ↔ 1.015 or float ±3 px on a 2–3 s `sine.inOut` loop, with each element on a different phase so they don't move in sync.
 
 **Entrances**
-- *Pop*: scale 0 → 1.08 → 1, `back.out(1.7)`, 0.35 s, with 0→1 opacity in the first 40%.
+- *Pop*: scale 0.6 → 1 with opacity, `out`, 0.2 s, on the word (move list). No overshoot.
 - *Drop-in*: y −120 → 0 under the reel's gravity (`power1.in`, 6 f), then the class's rebound and settle (`physics.md`); the contact mark grows as it nears the ground.
-- *Slide-and-settle*: x ±120 → 0, `power3.out` 0.45 s, 4–6 px motion blur.
+- *Slide-and-settle*: x ±120 → 0, `power3.out` 0.25–0.3 s, 4–6 px motion blur.
 - *Stamp*: scale 1.6 → 1, `power4.in` 0.15 s into the contact frame, squash by its class, a single camera kick (heavy only, `physics.md` §5) + dust.
-- *Flip-in*: rotateY 90° → 0, `back.out(1.4)` 0.4 s (good for swapping one label for another).
-- *Draw-on*: stroke-dashoffset 100% → 0, `power2.inOut` 0.4–0.6 s (lines, rings, underlines, arrows).
-- *Mask reveal*: clip-path/inset wipe, `expo.out` 0.5 s (text, screenshots).
+- *Flip-in*: rotateY 90° → 0, `power3.out` 0.25 s (good for swapping one label for another).
+- *Draw-on*: stroke-dashoffset 100% → 0, `power2.inOut` 0.3–0.4 s (lines, rings, underlines, arrows).
+- *Mask reveal*: clip-path/inset wipe, `expo.out` 0.3 s (text, screenshots).
 - *Blur-in*: blur 12 px → 0 + scale 1.05 → 1, `power2.out` 0.5 s (premium, soft).
 - *Particle reform*: particles converge to form the object, `expo.inOut` 0.6 s, flash frame on completion.
 
@@ -142,7 +140,7 @@ Spacing: 30–50 ms per item for groups ≤ 20; for big fields stagger by ring/r
 - *Underline / box*: draw-on under the keyword at the moment it's spoken.
 
 **Exits** (faster than entrances)
-- *Pop-out*: scale 1 → 0, `back.in(1.5)` 0.25 s.
+- *Pop-out*: scale 1 → 0.6 with opacity, `power2.in` 0.14 s.
 - *Fall-away*: y +80, rotation ±10°, opacity → 0, `power2.in` 0.3 s.
 - *Suck-in*: scale → 0 toward a point, `power4.in` 0.3 s.
 - *Shatter / dissolve*: break into particles that drift and fade, 0.5 s.

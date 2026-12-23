@@ -34,18 +34,18 @@ The two reels are studied for **how** they light, build and film things. Nothing
 
 ## 1. Render tier
 
-Say in section 0 which tier the reel is, because it changes what the builder may draw.
+Say in section 0 which world style and which tier the reel is, because they change what the builder may draw. The **lit world** (`Style: lit world`, repo-reel DESIGN.md 0.3: rendered 3D objects on a near-black floor `#0f0f0f`–`#101010` with a soft radial lift, no grid, no hard cuts) is **lit by default**: write `Render tier: lit` unless the brief says otherwise. Its hero objects may be pre-rendered 3D images with transparent backgrounds (made in Blender, Spline or an image model, the user's choice) or the kit's lit objects. The **line world** is line by default.
 
 | Tier | What it allows | Builder |
 |---|---|---|
-| **lit** | gradients on faces, bevel highlights, soft shadows, reflections, glow, sheen, blur as a pointer | `repo-reel` with its `lit.cjs` kit (DESIGN.md 5.10, since 2026-12-11), `repo-reel-3d` (real PBR), a `hyperframes` build |
-| **line** | flat 3-tone fills and ink outlines; no gradients, shadows or glows | `repo-reel` as before (the default when the brief has no tier line) |
+| **lit** | gradients on faces, bevel highlights, soft shadows, reflections, glow, sheen, blur as a pointer | `repo-reel` with its `lit.cjs` kit or rendered 3D images (DESIGN.md 0.3, 5.10), `repo-reel-3d` (real PBR), a `hyperframes` build; the default tier of the lit world |
+| **line** | flat 3-tone fills and ink outlines; no gradients, shadows or glows | `repo-reel`'s line world (the default when the brief has no style or tier line) |
 
-A **line** brief still uses sections 2, 5, 6, 8, 9, 10 and 12 of this file: one light direction decides which face is `g100` / `g300` / `g500`, one subject is lit and the rest drop to 45%, objects have thickness and parts, and charts are built from objects. It translates the rest: a sheen becomes a `glint` running along one ink edge, a shadow becomes the contact line (`physics.md` §9), a glow becomes the object's lamp or its floor outline lighting.
+A **line** brief still uses sections 2, 5, 6, 8, 9, 10 and 12 of this file: one light direction decides which face is `g100` / `g300` / `g500`, one subject is lit and the rest drop to 45%, objects have thickness and parts, and charts are built from objects. It translates the rest: a sheen becomes a `glint` running along one ink edge, a shadow becomes the contact line (`physics.md` §9), a glow becomes the object's lamp lighting.
 
 **What repo-reel's lit tier can build, so direct within it:**
 - **Has:** bevelled slabs and device bodies in gold, brushed gold, steel, aluminium, gunmetal, plastic, glass, white, paper, PCB and any enamel colour (a reel may add its own material); screws, vents, recesses, printed labels, lit displays and lamps; coins and discs that turn edge-on to face; cylinder bars and glossy flat bars; an extruded hero number; a lit phone with a light UI and a touch mark; the sheen; contact by ground (pool, mirror reflection, drop shadow, studio shadow); four grounds (dark, haze, page, studio) and the ground switch; floor outline, halo, dim / rack focus. Write them in the brief by their kit names (§13 "Kit names").
-- **Fixed in repo-reel, so don't direct against it:** the drop dust with no bounce on every landing, the default CTA scene with nothing added, and (a limit of the kit, not a rule) the key light from the upper-left. Everything else follows the brief (the user lifted the locked identity on 2026-12-11): light grounds fill the whole frame and the captions turn to dark ink over them; a caption keyword box takes its concept's identity colour; page, accent and type are the house defaults only where the brief is silent. A light ground covers the scene-progress bars while it is up.
+- **Fixed in repo-reel, so don't direct against it:** the core rules (DESIGN.md 0.1: one subject per beat, a change every 0.5–0.8 s, no still past about 1.2 s, the hook object on screen by 0.5 s), the drop dust with no bounce on every landing, the default CTA scene with nothing added, and (a limit of the kit, not a rule) the key light from the upper-left. Everything else follows the brief: light grounds fill the whole frame and the captions turn to dark ink over them; a caption keyword box takes its concept's identity colour; page, accent and type are the house defaults only where the brief is silent. A light ground covers the scene-progress bars while it is up.
 - **Not in the kit yet** (each is built new in that reel's project, or logged as a deviation; say so in the brief when you direct one): an object that turns in 3D other than a disc (a laptop flipping), re-form into grains, shatter-away, tilt-extrude from plan to three-quarter, a vortex, ice or cloth materials.
 
 ## 2. The light rig
@@ -106,7 +106,7 @@ In every frame one thing is lit and the rest sit back. The reels do it three way
 3. **The frame's edges fall off.** The 3D scene fades to black at its edges with a soft vignette, so the subject is also the brightest area.
 
 Rules:
-- **No floor outline.** Never draw a coloured ring or outline on the ground round a subject (the user rejected it, 2026-12-13: it does not look good). Light the subject with its own lamp, display or windows, or dim the rest.
+- **No floor outline.** Never draw a coloured ring or outline on the ground round a subject. Light the subject with its own lamp, display or windows, or dim the rest.
 - **Glow is identity colour, used as a pointer.** Each concept in this reel's script gets one colour for the whole reel, taken from the product's own palette or the house data palette (never the reference's codes), and that colour appears on its object, its label and **the caption keyword box when its word is spoken**. The viewer learns the code in one shot.
 - **One glow at a time.** When the subject changes, the old glow dims over 6–8 f as the new one rises. Two glowing things mean the frame has no subject.
 - **Glow is soft and small:** 10–24 px, 25–40% opacity, on dark grounds only. On a light ground the pointer is a shadow and a colour fill, not a glow.
@@ -213,7 +213,7 @@ Section 0 gains four lines and one table:
 | <the thing being counted> | <material> | <response> | <thickness, edge> | — | <turn> |
 ```
 
-Fill every row from this reel's script and assets (see *Technique, not content* at the top). In shots, name the light event like any other move: `sheen L→R 8 f on the screen`, `windows light purple, others to 45%`, `floor outline draws 10 f`, `ground black → white 4 f, plate held`, `rack focus: pile to 7 px blur`. In the hit list the moves are `sheen`, `light`, `dim`, `ground switch`, `rack focus`, `turn`.
+Fill every row from this reel's script and assets (see *Technique, not content* at the top). In shots, name the light event like any other move: `sheen L→R 8 f on the screen`, `windows light purple, others to 45%`, `desk lamp lights 10 f`, `ground black → white 4 f, plate held`, `rack focus: pile to 7 px blur`. In the hit list the moves are `sheen`, `light`, `dim`, `ground switch`, `rack focus`, `turn`.
 ### Kit names (repo-reel lit tier: write these tokens exactly)
 
 When the brief goes to repo-reel's lit tier, section 0 uses the kit's own names, so the builder copies them into code without translating. The meaning of each material (what it stands for, glossy or matte, its dark-ground pool colour) is in repo-reel `DESIGN.md` 5.10 "Material meanings"; pick from there and do not restate the look (no gradients or hex for kit materials).
